@@ -1,0 +1,1 @@
+No package.json or standard test/lint scripts were found in the repo root. For maintenance, use repo-native file inspection and git commands: git status, git diff, git log, and targeted search/read tools. If a build/test workflow is added later, document it per profile/project instructions.

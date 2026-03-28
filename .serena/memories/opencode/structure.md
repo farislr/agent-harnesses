@@ -1,0 +1,1 @@
+Top-level: provider/MCP config files and profile definitions. plugins/: reusable TypeScript plugin modules (kdco-primitives utilities, notify plugin, worktree plugin). profiles/default/: AGENTS.md plus ocx/opencode profile config.

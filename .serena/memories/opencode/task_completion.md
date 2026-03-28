@@ -1,0 +1,1 @@
+When a task is complete: verify changed files, review diffs, ensure no accidental edits in config/profile files, and report any missing automated checks when the repo has no scripts. Keep final notes brief and list any follow-up validation the user may need to run manually.

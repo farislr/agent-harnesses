@@ -1,0 +1,1 @@
+OpenCode CLI workspace config repo. Root contains opencode.json, ocx.jsonc, provider/MCP config, profile files under profiles/, and reusable plugin code under plugins/. Purpose: define local OpenCode setup, model/provider wiring, MCP server registrations, and custom plugins such as notifications and worktree helpers.
