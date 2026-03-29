@@ -1,11 +1,13 @@
 # PROJECT KNOWLEDGE BASE
 
-**Generated:** 2026-03-29 05:52:58 WIB  
-**Commit:** none (repository has no commits yet)  
+**Generated:** 2026-03-29 06:35:00 WIB  
+**Commit:** fa2e24b  
 **Branch:** main
 
 ## OVERVIEW
 User-level OpenCode configuration + local plugin source tree. This repo is config-driven (no app runtime entry binary here); behavior is controlled by `opencode.json`, `oh-my-opencode.json`, and plugins under `plugins/`.
+
+- Use child AGENTS files for subtree-specific rules; this file stays repo-wide only.
 
 ## STRUCTURE
 ```text
@@ -18,7 +20,9 @@ User-level OpenCode configuration + local plugin source tree. This repo is confi
 │   ├── notify.ts              # Notification plugin entry tool
 │   ├── worktree/              # Worktree internals (terminal/state modules)
 │   └── kdco-primitives/       # Shared utility layer reused by plugins
-└── profiles/default/          # Profile-scoped overrides and instructions
+├── profiles/default/          # Profile-scoped overrides and instructions
+├── .ocx/                      # OCX install receipt/state (tool-managed)
+└── .serena/                   # Serena project metadata/memories
 ```
 
 ## WHERE TO LOOK
@@ -29,6 +33,7 @@ User-level OpenCode configuration + local plugin source tree. This repo is confi
 | Worktree behavior/tooling | `plugins/worktree.ts` + `plugins/worktree/*` | Entry in `worktree.ts`, platform logic in `worktree/terminal.ts` |
 | Notification behavior | `plugins/notify.ts` | Terminal detection, quiet hours, parent-session filtering |
 | Shared escaping/mutex/helpers | `plugins/kdco-primitives/*` | Cross-plugin primitives; avoid re-implementing |
+| Tool-managed metadata | `.ocx/`, `.serena/` | Internal state/memory artifacts; treat as operational metadata |
 | Profile-local instructions | `profiles/default/AGENTS.md` | Narrow, profile-specific rules only |
 
 ## CODE MAP
@@ -37,9 +42,6 @@ User-level OpenCode configuration + local plugin source tree. This repo is confi
 | `WorktreePlugin` | plugin export | `plugins/worktree.ts` | Main worktree integration (tools + lifecycle hooks) |
 | `NotifyPlugin` | plugin export | `plugins/notify.ts` | Native notification integration |
 | `detectTerminalType` | function | `plugins/worktree/terminal.ts` | Platform terminal strategy selection |
-| `withTempScript` | function | `plugins/worktree/terminal.ts` | Temp script lifecycle helper |
-| `initStateDb` | function | `plugins/worktree/state.ts` | SQLite state initialization for worktree sessions |
-| `getSession` / `addSession` | functions | `plugins/worktree/state.ts` | Session persistence primitives |
 
 ## CONVENTIONS
 - Config-first architecture: top-level JSON/JSONC drives plugin and agent behavior.
@@ -47,8 +49,6 @@ User-level OpenCode configuration + local plugin source tree. This repo is confi
 - TypeScript plugin code is colocated under `plugins/` with utility extraction in `plugins/kdco-primitives/`.
 
 ## ANTI-PATTERNS (THIS PROJECT)
-- Do not duplicate helper logic that already exists in `plugins/kdco-primitives/*`.
-- Do not add shell command interpolation without escaping helpers (`escapeBash`, `escapeAppleScript`, `escapeBatch`).
 - Do not treat this repo as a standalone app package; runtime is hosted by OpenCode.
 - Do not assume CI/test automation exists here; validate with targeted checks.
 
@@ -69,5 +69,6 @@ npx tsc --noEmit
 ```
 
 ## NOTES
-- Repository is on `main` with no commits yet.
-- Existing profile AGENTS file was a minimal template and is now expected to carry profile-local guidance only.
+- No repo-level lint/test/build scripts are defined in `package.json`.
+- No `.github` workflows or test/spec files were found in this snapshot.
+- Existing profile AGENTS file remains intentionally short and profile-local.

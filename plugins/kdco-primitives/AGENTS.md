@@ -11,12 +11,16 @@ Shared low-level utilities consumed by multiple plugins. Keep this subtree stabl
 | Temp file/dir handling | `temp.ts` | Shared temp path policy |
 | Terminal environment detection | `terminal-detect.ts` | `isInsideTmux` utility |
 | Project identity | `get-project-id.ts` | Project ID derivation used by state/worktree paths |
+| Warning logging helper | `log-warn.ts` | Shared non-fatal operational logging |
+| Timeout wrapper | `with-timeout.ts` | Bounded async operations + `TimeoutError` |
+| Shared SDK types | `types.ts` | Canonical `OpencodeClient` type |
 | Shared export surface | `index.ts` | Canonical re-export barrel |
 
 ## CONVENTIONS (LOCAL)
 - Add new utilities here only if reused across plugins.
 - Keep APIs minimal and composable; prefer pure helpers over side-effect-heavy wrappers.
 - Export from `index.ts` to keep imports consistent in callers.
+- Prefer imports from `index.ts`; direct file imports are fine for type-only or cycle-avoidance cases.
 
 ## ANTI-PATTERNS (LOCAL)
 - Do not bypass escaping helpers in callers when shelling out.
