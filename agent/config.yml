@@ -1,0 +1,50 @@
+symbolPreset: unicode
+composer:
+  shape: band
+  tokenRate: true
+theme:
+  dark: dark-tokyo-night
+update:
+  auto: false
+setupVersion: 3
+modelRoles:
+  smol: minimax-code/MiniMax-M2.7:auto
+  default: openai-codex/gpt-5.6-sol:medium
+  slow: openai-codex/gpt-5.6-sol:high
+  quick: minimax-code/MiniMax-M3
+  ultrabrain: openai-codex/gpt-5.6-sol:xhigh
+  deep-low: openai-codex/gpt-5.6-terra:xhigh
+  writing: opencode-go/kimi-k3.1-pro
+  unspecified-high: minimax-code/MiniMax-M3
+  unspecified-low: minimax-code/MiniMax-M3
+providers:
+  maxInFlightRequests:
+    openai-codex: 3
+    opencode-go: 10
+    minimax-code: 10
+display:
+  cacheMissMarker: true
+showHardwareCursor: false
+terminal:
+  showProgress: true
+error:
+  notify: on
+skills:
+  manualSkills:
+    - graphify
+    - task-management
+cycleOrder:
+  - default
+task:
+  disabledAgents: []
+  enableLsp: true
+codexResets:
+  autoRedeem5h: unset
+memory:
+  backend: "off"
+astGrep:
+  enabled: true
+retry:
+  fallbackChains:
+    default:
+      - opencode-go/kimi-k2.7-code:medium
