@@ -10,6 +10,7 @@ agent/*
 # mcp.json is intentionally excluded: MCP definitions may embed OAuth secrets.
 !agent/AGENTS.md
 !agent/Agents.md
+!agent/PERSONALITY.md
 !agent/omp-sync.jsonc
 !agent/omp-sync.json
 !agent/git-sync.jsonc
