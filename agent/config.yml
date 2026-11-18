@@ -8,15 +8,15 @@ update:
   auto: false
 setupVersion: 3
 modelRoles:
-  smol: minimax-code/MiniMax-M2.7:auto
-  default: openai-codex/gpt-5.6-sol:medium
-  slow: openai-codex/gpt-5.6-sol:high
+  default: openai-codex/gpt-6.2-sol:medium
   quick: minimax-code/MiniMax-M3
-  ultrabrain: openai-codex/gpt-5.6-sol:xhigh
-  deep-low: openai-codex/gpt-5.6-terra:xhigh
-  writing: opencode-go/kimi-k3.1-pro
-  unspecified-high: minimax-code/MiniMax-M3
+  ultrabrain: openai-codex/gpt-6.2-sol:xhigh
+  deep-low: openai-codex/gpt-6.1-terra:xhigh
+  writing: anthropic/claude-opus-5-5
+  unspecified-high: openai-codex/gpt-6.2-sol:auto
   unspecified-low: minimax-code/MiniMax-M3
+  smol: minimax-code/MiniMax-M2.7:auto
+  slow: openai-codex/gpt-6.2-sol:high
 providers:
   maxInFlightRequests:
     openai-codex: 3
@@ -28,23 +28,41 @@ showHardwareCursor: false
 terminal:
   showProgress: true
 error:
-  notify: on
+  notify: "on"
 skills:
   manualSkills:
     - graphify
     - task-management
 cycleOrder:
   - default
+  - slow
 task:
-  disabledAgents: []
+  disabledAgents:
+    - task
+    - seance
+    - reviewer
   enableLsp: true
+  agentModelOverrides:
+    oracle: "@slow"
+    plan-consultant: "@slow"
+    plan-reviewer: "@slow"
 codexResets:
-  autoRedeem5h: unset
+  autoRedeem5h: "yes"
 memory:
-  backend: "off"
+  backend: mnemopi
 astGrep:
   enabled: true
 retry:
   fallbackChains:
     default:
-      - opencode-go/kimi-k2.7-code:medium
+      - anthropic/claude-sonnet-5-5
+    smol:
+      - anthropic/claude-haiku-5-5
+      - opencode-go/claude-haiku-5-5
+    slow:
+      - anthropic/claude-opus-5-5
+    writing:
+      - opencode-go/kimi-k3.1-pro
+hideThinkingBlock: false
+dev:
+  autoqaConsent: granted
