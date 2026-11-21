@@ -2,6 +2,8 @@ symbolPreset: unicode
 composer:
   shape: band
   tokenRate: true
+  predictions: true
+  predictionAlternatives: true
 theme:
   dark: dark-tokyo-night
 update:
@@ -9,19 +11,21 @@ update:
 setupVersion: 3
 modelRoles:
   default: openai-codex/gpt-6.2-sol:medium
-  quick: minimax-code/MiniMax-M3
+  quick: opencode-go/claude-haiku-5-5
   ultrabrain: openai-codex/gpt-6.2-sol:xhigh
   deep-low: openai-codex/gpt-6.1-terra:xhigh
   writing: anthropic/claude-opus-5-5
   unspecified-high: openai-codex/gpt-6.2-sol:auto
   unspecified-low: minimax-code/MiniMax-M3
-  smol: minimax-code/MiniMax-M2.7:auto
+  smol: minimax-code/MiniMax-M2.7:medium
   slow: openai-codex/gpt-6.2-sol:high
+  advisor: opencode-go/qwen3.8-max:medium
+  judge: typesafe/jev-1.14.0
 providers:
   maxInFlightRequests:
     openai-codex: 3
-    opencode-go: 10
-    minimax-code: 10
+    opencode-go: 7
+    minimax-code: 5
 display:
   cacheMissMarker: true
 showHardwareCursor: false
@@ -40,12 +44,20 @@ task:
   disabledAgents:
     - task
     - seance
-    - reviewer
   enableLsp: true
   agentModelOverrides:
     oracle: "@slow"
     plan-consultant: "@slow"
     plan-reviewer: "@slow"
+    explore: "@smol"
+    librarian: "@smol"
+    reviewer: "@slow"
+  agentAdvisor:
+    oracle: "on"
+  autoParallel: suggest
+  steps: false
+  structured: false
+  enableEffort: false
 codexResets:
   autoRedeem5h: "yes"
 memory:
@@ -63,6 +75,22 @@ retry:
       - anthropic/claude-opus-5-5
     writing:
       - opencode-go/kimi-k3.1-pro
-hideThinkingBlock: false
+    quick:
+      - minimax-code/MiniMax-M2.7
+    advisor:
+      - anthropic/claude-sonnet-5-5
+hideThinkingBlock: true
 dev:
   autoqaConsent: granted
+advisor:
+  enabled: true
+  reviewMode: agent-end
+  reviewInterval: 2
+spelling:
+  autocomplete: auto
+doubleEscapeAction: rewind
+steeringMode: one-at-a-time
+personality: default
+plan:
+  enabled: true
+disabledExtensions: []
