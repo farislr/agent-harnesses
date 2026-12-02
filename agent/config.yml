@@ -11,13 +11,13 @@ update:
 setupVersion: 3
 modelRoles:
   default: openai-codex/gpt-6.2-sol:medium
-  quick: opencode-go/claude-haiku-5-5
+  quick: opencode-go/claude-haiku-5-5:auto
   ultrabrain: openai-codex/gpt-6.2-sol:xhigh
   deep-low: openai-codex/gpt-6.1-terra:xhigh
   writing: anthropic/claude-opus-5-5
   unspecified-high: openai-codex/gpt-6.2-sol:auto
-  unspecified-low: minimax-code/MiniMax-M3
-  smol: minimax-code/MiniMax-M2.7:medium
+  unspecified-low: minimax-code/MiniMax-M3:auto
+  smol: minimax-code/MiniMax-M3.1-Flash:low
   slow: openai-codex/gpt-6.2-sol:high
   advisor: opencode-go/qwen3.8-max:medium
   judge: typesafe/jev-1.14.0
@@ -52,12 +52,14 @@ task:
     explore: "@smol"
     librarian: "@smol"
     reviewer: "@slow"
+    task: "@default"
   agentAdvisor:
     oracle: "on"
   autoParallel: suggest
   steps: false
   structured: false
   enableEffort: false
+  eager: preferred
 codexResets:
   autoRedeem5h: "yes"
 memory:
@@ -69,8 +71,8 @@ retry:
     default:
       - anthropic/claude-sonnet-5-5
     smol:
-      - anthropic/claude-haiku-5-5
-      - opencode-go/claude-haiku-5-5
+      - anthropic/claude-haiku-5-5:low
+      - opencode-go/claude-haiku-5-5:low
     slow:
       - anthropic/claude-opus-5-5
     writing:
@@ -79,6 +81,14 @@ retry:
       - minimax-code/MiniMax-M2.7
     advisor:
       - anthropic/claude-sonnet-5-5
+      - openai-codex/gpt-6.2-sol
+    ultrabrain:
+      - anthropic/claude-opus-5-5
+    deep-low:
+      - anthropic/claude-haiku-5-5
+  rateLimitWalksChain: true
+  usageAwareFallback: false
+  waitForUsageReset: false
 hideThinkingBlock: true
 dev:
   autoqaConsent: granted
@@ -94,3 +104,5 @@ personality: default
 plan:
   enabled: true
 disabledExtensions: []
+compaction:
+  handoffSaveToDisk: false
