@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "serena": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context", "ide", "--enable-web-dashboard", "true", "--enable-gui-log-window", "false"],
+      "instructions": false
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": { "Authorization": "Bearer REPLACE_ME" },
+      "instructions": false
+    },
+    "sequential-thinking": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "instructions": false
+    },
+    "confluence": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v1/mcp",
+      "instructions": false
+    },
+    "codegraph": {
+      "type": "stdio",
+      "command": "codegraph",
+      "args": ["serve", "--mcp"],
+      "instructions": false
+    },
+    "bitbucket": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@aashari/mcp-server-atlassian-bitbucket"],
+      "env": {
+        "ATLASSIAN_USER_EMAIL": "REPLACE_ME",
+        "ATLASSIAN_API_TOKEN": "REPLACE_ME"
+      },
+      "instructions": false
+    },
+    "newrelic": {
+      "type": "http",
+      "url": "https://mcp.newrelic.com/mcp/",
+      "instructions": false
+    },
+    "atuin": {
+      "command": "atuin",
+      "args": ["mcp"]
+    }
+  }
+}

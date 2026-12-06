@@ -7,7 +7,8 @@
 agent/*
 !agent/config.yml
 !agent/config.yaml
-# mcp.json is intentionally excluded: MCP definitions may embed OAuth secrets.
+# Keep live MCP credentials local; track only the setup template.
+!agent/mcp.example.json
 !agent/AGENTS.md
 !agent/Agents.md
 !agent/PERSONALITY.md
@@ -29,12 +30,12 @@ agent/*
 !agent/themes/
 !agent/themes/**
 
-# Plugin manifests and reproducible dependency locks. The OMP plugin lockfile is
-# intentionally excluded because plugin settings may contain secret values.
+# Plugin manifests and reproducible dependency locks.
 !plugins/
 plugins/*
 !plugins/package.json
 !plugins/bun.lock
+!plugins/omp-plugins.lock.json
 
 # Hard denylist: re-ignore sensitive or machine-local files, including any
 # that appear inside an allowlisted directory.

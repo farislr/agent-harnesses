@@ -21,6 +21,7 @@ modelRoles:
   slow: openai-codex/gpt-6.2-sol:high
   advisor: opencode-go/qwen3.8-max:medium
   judge: typesafe/jev-1.14.0
+  CLAUDE_FIRST: anthropic/claude-sonnet-5-5:medium
 providers:
   maxInFlightRequests:
     openai-codex: 3
@@ -39,6 +40,7 @@ skills:
     - task-management
 cycleOrder:
   - default
+  - CLAUDE_FIRST
   - slow
 task:
   disabledAgents:
@@ -86,10 +88,12 @@ retry:
       - anthropic/claude-opus-5-5
     deep-low:
       - anthropic/claude-haiku-5-5
+    CLAUDE_FIRST:
+      - openai-codex/gpt-6.2-sol
   rateLimitWalksChain: true
   usageAwareFallback: false
   waitForUsageReset: false
-hideThinkingBlock: true
+hideThinkingBlock: false
 dev:
   autoqaConsent: granted
 advisor:

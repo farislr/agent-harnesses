@@ -1,0 +1,15 @@
+{
+  "plugins": {
+    "omp-settings-sync": {
+      "version": "0.1.6",
+      "enabledFeatures": null,
+      "enabled": false
+    },
+    "@dietrichgebert/ponytail": {
+      "version": "5.3.3",
+      "enabledFeatures": null,
+      "enabled": true
+    }
+  },
+  "settings": {}
+}
