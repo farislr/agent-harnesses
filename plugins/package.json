@@ -2,6 +2,7 @@
   "name": "omp-plugins",
   "private": true,
   "dependencies": {
+    "@dietrichgebert/ponytail": "^5.3.3",
     "omp-settings-sync": "^0.1.6"
   }
 }
